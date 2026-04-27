@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Luxury Beauty Palette */
+    --background: 30 50% 98%;
+    --foreground: 320 50% 15%;
+
+    --card: 30 40% 97%;
+    --card-foreground: 320 50% 15%;
+
+    --popover: 30 40% 97%;
+    --popover-foreground: 320 50% 15%;
+
+    /* Deep Plum - Primary */
+    --primary: 330 45% 22%;
+    --primary-foreground: 30 50% 98%;
+
+    /* Soft Nude - Secondary */
+    --secondary: 30 50% 93%;
+    --secondary-foreground: 320 50% 15%;
+
+    /* Muted tones */
+    --muted: 30 30% 92%;
+    --muted-foreground: 320 20% 40%;
+
+    /* Blush Pink - Accent */
+    --accent: 350 70% 85%;
+    --accent-foreground: 320 50% 15%;
+
+    /* Rose Gold */
+    --rose-gold: 25 45% 69%;
+    --rose-gold-foreground: 320 50% 15%;
+
+    /* Blush Pink */
+    --blush: 350 70% 85%;
+    --blush-foreground: 320 50% 15%;
+
+    /* Soft Nude */
+    --nude: 30 50% 93%;
+    --nude-foreground: 320 50% 15%;
+
+    /* Deep Plum */
+    --plum: 330 45% 22%;
+    --plum-foreground: 30 50% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 30% 88%;
+    --input: 30 30% 88%;
+    --ring: 350 70% 75%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-blush: linear-gradient(135deg, hsl(350 70% 85%) 0%, hsl(30 50% 93%) 100%);
+    --gradient-plum: linear-gradient(135deg, hsl(330 45% 22%) 0%, hsl(350 50% 35%) 100%);
+    --gradient-rose: linear-gradient(135deg, hsl(25 45% 69%) 0%, hsl(350 70% 85%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(30 50% 98%) 0%, hsl(350 70% 92%) 50%, hsl(30 50% 93%) 100%);
+
+    /* Glass effect */
+    --glass-bg: hsl(30 50% 98% / 0.7);
+    --glass-border: hsl(30 30% 88% / 0.5);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(350 70% 85% / 0.15);
+    --shadow-elegant: 0 8px 32px hsl(330 45% 22% / 0.1);
+    --shadow-glow: 0 0 40px hsl(350 70% 85% / 0.3);
+
+    --sidebar-background: 30 50% 98%;
+    --sidebar-foreground: 320 50% 15%;
+    --sidebar-primary: 330 45% 22%;
+    --sidebar-primary-foreground: 30 50% 98%;
+    --sidebar-accent: 350 70% 85%;
+    --sidebar-accent-foreground: 320 50% 15%;
+    --sidebar-border: 30 30% 88%;
+    --sidebar-ring: 350 70% 75%;
+  }
+
+  .dark {
+    --background: 330 45% 8%;
+    --foreground: 30 50% 95%;
+
+    --card: 330 40% 12%;
+    --card-foreground: 30 50% 95%;
+
+    --popover: 330 40% 12%;
+    --popover-foreground: 30 50% 95%;
+
+    --primary: 350 70% 75%;
+    --primary-foreground: 330 45% 12%;
+
+    --secondary: 330 30% 18%;
+    --secondary-foreground: 30 50% 95%;
+
+    --muted: 330 30% 18%;
+    --muted-foreground: 30 30% 65%;
+
+    --accent: 25 45% 55%;
+    --accent-foreground: 30 50% 95%;
+
+    --rose-gold: 25 45% 55%;
+    --blush: 350 50% 65%;
+    --nude: 30 30% 25%;
+    --plum: 330 45% 35%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 330 30% 20%;
+    --input: 330 30% 20%;
+    --ring: 350 50% 65%;
+
+    --glass-bg: hsl(330 40% 12% / 0.8);
+    --glass-border: hsl(330 30% 25% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[var(--glass-bg)] backdrop-blur-md border border-[var(--glass-border)] rounded-2xl;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-500;
+  }
+
+  .glass-card-hover:hover {
+    box-shadow: var(--shadow-elegant);
+    transform: translateY(-4px);
+  }
+
+  .gradient-blush {
+    background: var(--gradient-blush);
+  }
+
+  .gradient-plum {
+    background: var(--gradient-plum);
+  }
+
+  .gradient-rose {
+    background: var(--gradient-rose);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background: var(--gradient-plum);
+  }
+
+  .glow-accent {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .luxury-border {
+    @apply border border-rose-gold/30;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
